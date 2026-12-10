@@ -1,8 +1,8 @@
-"""Famous Last Words Before Prod Breaks. Writes one entry line to /output/entry.txt."""
+"""Famous Last Words Before Prod Breaks. Writes the entry line to /output/entry.txt."""
 import os
 LINE = "'This migration is fully reversible,' the agent said, deleting the only backup to make room for the rollback."
 def main() -> None:
-    line = LINE.strip()
+    line = LINE.strip()  # single gated line
     assert 1 <= len(line) <= 140, len(line)
     assert "\n" not in line
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
